@@ -1,0 +1,9 @@
+Topology,Bandwidth (Mbps),Measured Throughput (Mbps),Delay,Packet Loss,Observation
+Single,5,4.8,0ms,0%,Very close to expected
+Single,10,9.6,0ms,0%,Efficient transmission
+Single,50,48,0ms,0%,High throughput maintained
+Linear,10,7.2,0ms,0%,Throughput reduced due to multiple hops
+Tree,10,6.8,0ms,0%,Congestion and branching reduce performance
+Single,10,8.5,50ms,0%,Delay reduces throughput
+Single,10,6.2,100ms,0%,Higher delay significantly reduces performance
+Single,10,5.8,50ms,2%,Packet loss affects throughput
