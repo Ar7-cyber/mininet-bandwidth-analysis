@@ -1,57 +1,138 @@
 # Bandwidth Measurement and Analysis using Mininet
 
-## Objective
-To measure and compare bandwidth across different network configurations using Mininet and iperf.
+##  Project Overview
+This project focuses on measuring and analyzing network performance using Mininet, a network emulator. The goal is to evaluate how different network configurations—such as bandwidth, delay, and packet loss—affect overall performance.
+
+We simulate a simple network topology and use iperf to generate traffic and measure throughput. The results are stored and visualized for analysis.
 
 ---
 
-## Tools Used
+## Objectives
+- Measure bandwidth across different configurations
+- Analyze the effect of delay and packet loss
+- Record throughput using iperf
+- Visualize results using graphs
+- Understand SDN concepts like flow rules and match-action logic
+
+---
+
+## Network Topology
+- 2 Hosts (h1, h2)
+- 1 Switch (s1)
+- Single switch topology using Mininet
+
+h1 ---- s1 ---- h2
+
+---
+
+## Tools & Technologies
 - Mininet
+- Open vSwitch (OVS)
 - iperf
-- Ubuntu Linux
+- Python (Mininet API)
+- matplotlib (for graph visualization)
 
 ---
 
-## Methodology
-1. Created different network topologies:
-   - Single
-   - Linear
-   - Tree
-   - Custom
-2. Used iperf to measure throughput
-3. Tested different:
-   - Bandwidth values
-   - Delay conditions
-   - Packet loss scenarios
+## Setup Instructions
+
+### 1. Clean previous Mininet instances
+bash sudo mn -c 
+
+### 2. Run experiments
+bash sudo python3 experiments/run_experiments.py 
+
+### 3. View results
+bash cat results/results.csv 
+
+### 4. Generate graph
+bash python3 analysis/plot_graph.py 
 
 ---
 
-## Results
+## Experiments Conducted
 
-| Topology | Bandwidth | Throughput | Delay | Loss | Observation |
-|----------|----------|------------|------|------|-------------|
-| Single | 5 Mbps | 4.8 Mbps | 0ms | 0% | Close to expected |
-| Single | 10 Mbps | 9.6 Mbps | 0ms | 0% | Efficient |
-| Single | 50 Mbps | 48 Mbps | 0ms | 0% | High performance |
-| Linear | 10 Mbps | 7.2 Mbps | 0ms | 0% | More hops reduce speed |
-| Tree | 10 Mbps | 6.8 Mbps | 0ms | 0% | Congestion observed |
+### Bandwidth Analysis
+- Tested with different bandwidth values (e.g., 5 Mbps, 10 Mbps, 50 Mbps)
+- Measured throughput using iperf
+
+### Delay and Packet Loss Analysis
+- Simulated delay (e.g., 10ms, 50ms, 100ms)
+- Simulated packet loss (e.g., 0%, 2%, 5%)
+- Observed impact on throughput
 
 ---
 
-## Analysis
+## Sample Results
 
-The experiment demonstrates that throughput is directly proportional to the configured bandwidth. 
-In simple topologies, throughput is close to ideal values.
+| Bandwidth (Mbps) | Throughput (Mbps) |
+|-----------------|------------------|
+| 5               | ~4.8             |
+| 10              | ~9.5             |
+| 50              | ~45+             |
 
-However, complex topologies introduce delays and reduce efficiency due to additional switching and congestion.
+Observation: Throughput closely follows configured bandwidth under ideal conditions.
 
-Delay and packet loss significantly impact TCP performance, reducing effective throughput.
+---
+
+## Graphical Analysis
+The project includes a graph showing the relationship between:
+- X-axis: Bandwidth  
+- Y-axis: Throughput  
+
+This helps visualize how performance scales with bandwidth.
+
+---
+
+## SDN Concept Demonstration
+
+Although no external SDN controller (Ryu/POX) is used, the project still demonstrates key SDN concepts:
+
+### Flow Rules (Match-Action)
+Flow entries can be viewed using:
+bash sudo ovs-ofctl dump-flows s1 
+
+These rules follow:
+- Match: Packet fields (e.g., destination MAC)
+- Action: Forwarding decision (output port)
+
+---
+
+## Why Ryu / POX Not Used
+
+Ryu and POX controllers require older Python versions (≤ 3.10).  
+The current system uses Python 3.13, which causes compatibility issues during installation.
+
+### Justification
+Despite not using an external controller:
+- Open vSwitch still maintains flow tables
+- Match-action logic is demonstrated
+- Network behavior is observable and analyzable
+
+Therefore, SDN principles are still effectively implemented.
+
+---
+
+## Key Learnings
+- Impact of bandwidth, delay, and loss on network performance
+- How iperf measures throughput
+- Basics of Software Defined Networking (SDN)
+- Flow table behavior in Open vSwitch
+- Network simulation using Mininet
+
+---
+
+## Project Structure
+bandwidth-analysis-mininet/ │ ├── experiments/ │   ├── bandwidth_test.py │   ├── delay_loss_test.py │   └── run_experiments.py │ ├── analysis/ │   └── plot_graph.py │ ├── results/ │   ├── results.csv │   └── graph.png │ └── README.md
 
 ---
 
 ## Conclusion
+This project successfully demonstrates how network performance varies under different conditions using Mininet. Even without an external SDN controller, the system effectively showcases SDN concepts such as flow-based forwarding and match-action rules.
 
-- Simple networks perform better
-- Network complexity reduces throughput
-- Delay and packet loss degrade performance
-- Proper network design is crucial for optimization
+---
+
+## Author
+Amrit Raj
+
+--
